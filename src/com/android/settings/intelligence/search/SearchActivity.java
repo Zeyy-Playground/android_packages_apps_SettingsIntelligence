@@ -24,12 +24,15 @@ import android.view.View;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsAnimationCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 
 import com.android.settings.intelligence.R;
+
+import java.util.List;
 
 public class SearchActivity extends FragmentActivity {
 
@@ -41,12 +44,37 @@ public class SearchActivity extends FragmentActivity {
         setContentView(R.layout.search_main);
 
         final View root = findViewById(R.id.main_content);
+        // The search bar sits at the bottom, so follow the IME frame by frame.
+        final boolean[] imeAnimating = {false};
         ViewCompat.setOnApplyWindowInsetsListener(root, (view, windowInsets) -> {
-            final Insets insets = windowInsets.getInsets(
-                    WindowInsetsCompat.Type.systemBars()
-                            | WindowInsetsCompat.Type.displayCutout());
-            view.setPadding(insets.left, insets.top, insets.right, 0);
+            if (!imeAnimating[0]) {
+                applyInsets(view, windowInsets);
+            }
             return windowInsets;
+        });
+        ViewCompat.setWindowInsetsAnimationCallback(root, new WindowInsetsAnimationCompat.Callback(
+                WindowInsetsAnimationCompat.Callback.DISPATCH_MODE_CONTINUE_ON_SUBTREE) {
+            @Override
+            public void onPrepare(WindowInsetsAnimationCompat animation) {
+                if ((animation.getTypeMask() & WindowInsetsCompat.Type.ime()) != 0) {
+                    imeAnimating[0] = true;
+                }
+            }
+
+            @Override
+            public WindowInsetsCompat onProgress(WindowInsetsCompat windowInsets,
+                    List<WindowInsetsAnimationCompat> runningAnimations) {
+                applyInsets(root, windowInsets);
+                return windowInsets;
+            }
+
+            @Override
+            public void onEnd(WindowInsetsAnimationCompat animation) {
+                if ((animation.getTypeMask() & WindowInsetsCompat.Type.ime()) != 0) {
+                    imeAnimating[0] = false;
+                    ViewCompat.requestApplyInsets(root);
+                }
+            }
         });
 
         FragmentManager fragmentManager = getSupportFragmentManager();
@@ -56,6 +84,14 @@ public class SearchActivity extends FragmentActivity {
                     .add(R.id.main_content, new SearchFragment())
                     .commit();
         }
+    }
+
+    private static void applyInsets(View view, WindowInsetsCompat windowInsets) {
+        final Insets insets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars()
+                        | WindowInsetsCompat.Type.displayCutout()
+                        | WindowInsetsCompat.Type.ime());
+        view.setPadding(insets.left, insets.top, insets.right, insets.bottom);
     }
 
     @Override

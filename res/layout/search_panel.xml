@@ -23,46 +23,6 @@
     android:orientation="vertical">
 
     <FrameLayout
-        android:id="@+id/search_bar_container"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingStart="?android:attr/listPreferredItemPaddingStart"
-        android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
-        android:paddingTop="@dimen/search_bar_container_top_padding">
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/search_bar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:theme="@style/Theme.MaterialComponents.DayNight"
-            app:cardBackgroundColor="@color/materialColorSurfaceContainerLowest"
-            app:cardCornerRadius="@dimen/search_bar_corner_radius"
-            app:cardElevation="0dp"
-            app:strokeColor="@color/materialColorOutlineVariant"
-            app:strokeWidth="1dp">
-            <Toolbar
-                android:id="@+id/search_toolbar"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="@dimen/search_bar_height"
-                android:paddingStart="@dimen/search_bar_padding_start"
-                android:paddingEnd="@dimen/search_bar_padding_start"
-                android:contentInsetStart="0dp"
-                android:contentInsetStartWithNavigation="0dp"
-                android:theme="?android:attr/actionBarTheme">
-                <SearchView
-                    android:id="@+id/search_view"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:iconifiedByDefault="false"
-                    android:imeOptions="actionSearch|flagNoExtractUi"
-                    android:queryBackground="@null"
-                    android:submitBackground="@null"
-                    android:searchIcon="@null"/>
-            </Toolbar>
-        </com.google.android.material.card.MaterialCardView>
-    </FrameLayout>
-
-    <FrameLayout
         android:id="@+id/layout_results"
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -113,5 +73,46 @@
     </FrameLayout>
 
     <include layout="@layout/search_feedback"/>
+
+    <FrameLayout
+        android:id="@+id/search_bar_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="?android:attr/listPreferredItemPaddingStart"
+        android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
+        android:paddingTop="8dp"
+        android:paddingBottom="16dp">
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/search_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:theme="@style/Theme.MaterialComponents.DayNight"
+            app:cardBackgroundColor="@color/materialColorSurfaceContainerLowest"
+            app:cardCornerRadius="@dimen/search_bar_corner_radius"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/materialColorOutlineVariant"
+            app:strokeWidth="1dp">
+            <Toolbar
+                android:id="@+id/search_toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/search_bar_height"
+                android:paddingStart="@dimen/search_bar_padding_start"
+                android:paddingEnd="@dimen/search_bar_padding_start"
+                android:contentInsetStart="0dp"
+                android:contentInsetStartWithNavigation="0dp"
+                android:theme="?android:attr/actionBarTheme">
+                <SearchView
+                    android:id="@+id/search_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:iconifiedByDefault="false"
+                    android:imeOptions="actionSearch|flagNoExtractUi"
+                    android:queryBackground="@null"
+                    android:submitBackground="@null"
+                    android:searchIcon="@null"/>
+            </Toolbar>
+        </com.google.android.material.card.MaterialCardView>
+    </FrameLayout>
 
 </LinearLayout>
